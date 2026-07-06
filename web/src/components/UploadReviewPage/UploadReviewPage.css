@@ -1,0 +1,331 @@
+/* Phase 4 UploadReviewPage — split-pane PDF + fields layout */
+
+.review-page {
+  /* Scoped soft tones (mirror UploadPage) */
+  --upload-soft-navy: #e1ebf5;
+  --upload-soft-success: #e8f5e9;
+  --upload-soft-warning: #fff8e1;
+  --upload-soft-danger: #fdecea;
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--va-space-5) var(--va-space-5) var(--va-space-4);
+  gap: var(--va-space-4);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 0;
+}
+
+.review-page__header {
+  text-align: left;
+}
+
+.review-page__back {
+  background: none;
+  border: none;
+  color: var(--va-primary);
+  font-size: 0.95rem;
+  padding: 0 0 var(--va-space-2);
+  cursor: pointer;
+}
+
+.review-page__back:hover {
+  text-decoration: underline;
+}
+
+.review-page__header h1 {
+  font-size: 1.5rem;
+  margin: 0 0 var(--va-space-2);
+  color: var(--va-gray-darkest);
+}
+
+.review-page__subtitle {
+  color: var(--va-gray-dark);
+  font-size: 0.95rem;
+  margin: 0 0 var(--va-space-2);
+  line-height: 1.5;
+  max-width: 720px;
+}
+
+.review-page__meta {
+  color: var(--va-gray-dark);
+  font-size: 0.8rem;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.review-page__intake-banner {
+  background: var(--va-primary-lighter, #e1f3f8);
+  border: 1px solid var(--va-primary, #003f72);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--va-primary-darkest, #112e51);
+}
+
+.review-loading,
+.review-error {
+  padding: var(--va-space-6);
+  text-align: center;
+  color: var(--va-gray-dark);
+}
+
+.review-error h2 {
+  color: var(--va-error);
+  margin: 0 0 var(--va-space-3);
+}
+
+/* ── Split pane ───────────────────────────────────────────────── */
+
+.review-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
+  gap: var(--va-space-5);
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Left pane: PDF + overlays ────────────────────────────────── */
+
+.review-split__pdf {
+  background: var(--va-gray-lightest);
+  border: 1px solid var(--va-gray-light);
+  border-radius: 12px;
+  padding: var(--va-space-3);
+  overflow-y: auto;
+  min-height: 600px;
+  max-height: calc(100vh - 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--va-space-3);
+}
+
+.review-pdf-loading,
+.review-pdf-error {
+  padding: var(--va-space-6);
+  color: var(--va-gray-dark);
+  text-align: center;
+}
+
+.review-pdf-error {
+  color: var(--va-error);
+}
+
+.review-pdf-page {
+  position: relative;
+  background: var(--va-white);
+  box-shadow: var(--va-shadow-md);
+  border-radius: 4px;
+  overflow: hidden;
+  /* react-pdf renders a <canvas> + child layers inside this wrapper.
+     Position:relative makes our overlay layer absolute-position correctly. */
+}
+
+.review-pdf-overlay-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.bbox-overlay {
+  position: absolute;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 3px;
+  transition:
+    background 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.bbox-overlay:hover {
+  background: rgba(0, 63, 114, 0.12);
+  border-color: var(--va-primary);
+}
+
+.bbox-overlay--hover {
+  background: rgba(253, 184, 30, 0.18);
+  border-color: var(--va-warning);
+}
+
+.bbox-overlay--active {
+  background: rgba(253, 184, 30, 0.32);
+  border-color: var(--va-warning);
+  box-shadow: 0 0 0 3px rgba(253, 184, 30, 0.35);
+  animation: bbox-pulse 1.6s ease-out 1;
+}
+
+@keyframes bbox-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(253, 184, 30, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(253, 184, 30, 0);
+  }
+}
+
+/* ── Right pane: field list ───────────────────────────────────── */
+
+.review-split__fields {
+  display: flex;
+  flex-direction: column;
+  background: var(--va-white);
+  border: 1px solid var(--va-gray-light);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.review-field-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.review-field {
+  display: flex;
+  flex-direction: column;
+  padding: var(--va-space-3) var(--va-space-4);
+  border-bottom: 1px solid var(--va-gray-lightest);
+  gap: var(--va-space-2);
+  transition: background 150ms;
+}
+
+.review-field:hover {
+  background: var(--va-gray-lightest);
+}
+
+.review-field--active {
+  background: var(--upload-soft-navy);
+}
+
+.review-field__header {
+  display: flex;
+  align-items: center;
+  gap: var(--va-space-2);
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--va-gray-darkest);
+  font-size: 0.95rem;
+}
+
+.review-field--clickable .review-field__header:hover {
+  color: var(--va-primary);
+}
+
+.review-field__header:disabled {
+  cursor: default;
+  color: var(--va-gray-darkest);
+}
+
+.review-field__badge {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.review-field__name {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.review-field__required {
+  color: var(--va-error);
+  margin-left: 2px;
+}
+
+.review-field__locator {
+  font-size: 0.85rem;
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+.review-field--clickable .review-field__header:hover .review-field__locator {
+  opacity: 1;
+}
+
+.review-field__input {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--va-gray-light);
+  border-radius: 4px;
+  background: var(--va-white);
+  font-family: inherit;
+}
+
+.review-field__input:focus {
+  outline: 2px solid var(--va-primary);
+  outline-offset: -1px;
+  border-color: var(--va-primary);
+}
+
+.review-field__message {
+  color: var(--va-gray-dark);
+  font-size: 0.8rem;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* ── Submit footer ─────────────────────────────────────────────── */
+
+.review-actions {
+  padding: var(--va-space-4);
+  border-top: 1px solid var(--va-gray-light);
+  background: var(--va-gray-lightest);
+  display: flex;
+  align-items: center;
+  gap: var(--va-space-3);
+}
+
+.review-submit {
+  background: var(--va-primary);
+  color: var(--va-white);
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+.review-submit:hover:not(:disabled) {
+  background: var(--va-primary-dark);
+}
+
+.review-submit:disabled {
+  background: var(--va-gray);
+  cursor: not-allowed;
+}
+
+.review-actions__hint {
+  color: var(--va-error);
+  font-size: 0.85rem;
+}
+
+/* ── Responsive: stack on narrow viewports ─────────────────────── */
+
+@media (max-width: 960px) {
+  .review-split {
+    grid-template-columns: 1fr;
+  }
+  .review-split__pdf {
+    max-height: 480px;
+  }
+}

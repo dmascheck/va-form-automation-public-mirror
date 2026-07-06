@@ -1,0 +1,121 @@
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--va-white);
+}
+
+.form-panel__header {
+  padding: var(--va-space-3) var(--va-space-5);
+  border-bottom: 1px solid var(--va-border-color);
+  background: var(--va-gray-lightest);
+}
+
+.form-panel__form-id {
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+}
+
+.form-panel__title {
+  font-weight: 600;
+  color: var(--va-primary);
+  font-size: var(--va-font-size-lg);
+}
+
+.form-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--va-space-5);
+}
+
+/* Section groups */
+.form-section {
+  margin-bottom: var(--va-space-6);
+}
+
+.form-section__title {
+  font-size: var(--va-font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--va-primary);
+  margin-bottom: var(--va-space-3);
+  padding-bottom: var(--va-space-2);
+  border-bottom: 2px solid var(--va-primary);
+}
+
+/* Field rows */
+.form-field {
+  display: flex;
+  padding: var(--va-space-2) 0;
+  border-bottom: 1px solid var(--va-gray-lightest);
+}
+
+.form-field__label {
+  flex: 0 0 160px;
+  font-size: var(--va-font-size-sm);
+  font-weight: 600;
+  color: var(--va-gray-dark);
+  padding-right: var(--va-space-3);
+}
+
+.form-field__value {
+  flex: 1;
+  font-size: var(--va-font-size-base);
+  color: var(--va-gray-darkest);
+}
+
+.form-field__value--empty {
+  color: var(--va-gray);
+  font-style: italic;
+}
+
+.form-field__value--filled {
+  color: var(--va-success);
+  font-weight: 600;
+}
+
+/* Progress bar */
+.form-progress {
+  padding: var(--va-space-3) var(--va-space-5);
+  border-top: 1px solid var(--va-border-color);
+  background: var(--va-gray-lightest);
+}
+
+.form-progress__bar {
+  height: 6px;
+  background: var(--va-gray-light);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.form-progress__fill {
+  height: 100%;
+  background: var(--va-success);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.form-progress__text {
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+  margin-top: var(--va-space-1);
+  text-align: right;
+}
+
+/* Empty state */
+.form-panel__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--va-gray);
+  text-align: center;
+  padding: var(--va-space-8);
+}
+
+.form-panel__empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--va-space-3);
+}

@@ -1,0 +1,408 @@
+.confirmation-panel {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--va-space-6) var(--va-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--va-space-5);
+  width: 100%;
+}
+
+/* ─── Hero banner ─────────────────────────────────────────────────────── */
+.confirmation-banner {
+  text-align: center;
+  padding: var(--va-space-5) var(--va-space-5);
+  background: var(--va-white);
+  border: 1px solid var(--va-border-color);
+  border-radius: 10px;
+  box-shadow: var(--va-shadow-sm);
+}
+
+.confirmation-banner__icon {
+  font-size: 56px;
+  margin-bottom: var(--va-space-2);
+  line-height: 1;
+}
+
+.confirmation-banner__title {
+  font-size: var(--va-font-size-2xl);
+  font-weight: 700;
+  color: var(--va-success);
+  margin-bottom: var(--va-space-2);
+}
+
+.confirmation-banner__ref {
+  font-size: var(--va-font-size-base);
+  color: var(--va-gray-dark);
+}
+
+.confirmation-banner__ref-code {
+  color: var(--va-gray-darkest);
+  font-family: "SF Mono", "Menlo", "Courier New", monospace;
+  background: var(--va-gray-lightest);
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: var(--va-font-size-base);
+}
+
+.confirmation-banner__time {
+  margin-top: var(--va-space-2);
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+}
+
+.confirmation-banner__source {
+  margin-top: var(--va-space-3);
+  padding: var(--va-space-2) var(--va-space-4);
+  background: rgba(0, 63, 114, 0.06);
+  border: 1px solid rgba(0, 63, 114, 0.25);
+  border-radius: 999px;
+  font-size: var(--va-font-size-sm);
+  color: var(--va-primary);
+  font-weight: 600;
+  display: inline-block;
+}
+
+.confirmation-banner__source--intake {
+  background: rgba(46, 133, 64, 0.08);
+  border-color: rgba(46, 133, 64, 0.35);
+  color: #1a4301;
+}
+
+/* ─── Two-column receipt grid (Storage + Database) ────────────────────── */
+.receipt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--va-space-5);
+}
+
+@media (max-width: 980px) {
+  .receipt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.receipt-card {
+  background: var(--va-white);
+  border: 1px solid var(--va-border-color);
+  border-radius: 10px;
+  padding: var(--va-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--va-space-4);
+  box-shadow: var(--va-shadow-sm);
+}
+
+.receipt-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--va-space-3);
+  padding-bottom: var(--va-space-3);
+  border-bottom: 2px solid var(--va-gray-lightest);
+}
+
+.receipt-card__icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.receipt-card__title {
+  font-size: var(--va-font-size-lg);
+  font-weight: 700;
+  color: var(--va-primary);
+  flex: 1;
+}
+
+/* Status badges */
+.receipt-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.receipt-card__badge--ok {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.receipt-card__badge--loading {
+  background: #fff3e0;
+  color: #b8520a;
+  border: 1px solid #ffcc80;
+}
+
+.receipt-card__badge--fail {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+/* Animated pulsing spinner inside the "Verifying…" badge */
+.receipt-card__spinner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #b8520a;
+  border-top-color: transparent;
+  animation: receipt-spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes receipt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Storage card: PDF preview ───────────────────────────────────────── */
+.receipt-card__pdf-preview {
+  background: var(--va-gray-lightest);
+  border: 1px solid var(--va-border-color);
+  border-radius: 6px;
+  padding: var(--va-space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--va-space-2);
+  /* Constrain the embedded react-pdf so a long page doesn't blow up the
+   * card height. ~420px keeps page-1 visible without scrolling. */
+  max-height: 440px;
+  overflow: hidden;
+  position: relative;
+}
+
+.receipt-card__pdf-preview .react-pdf__Page {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  background: white;
+}
+
+.receipt-card__pdf-loading {
+  padding: var(--va-space-6);
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+}
+
+.receipt-card__pdf-pagecount {
+  font-size: 11px;
+  color: var(--va-gray-dark);
+  background: var(--va-white);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--va-border-color);
+}
+
+.receipt-card__pdf-error {
+  padding: var(--va-space-4);
+  font-size: var(--va-font-size-sm);
+  color: #c62828;
+  text-align: center;
+}
+
+/* ─── Facts list (label → code value) ─────────────────────────────────── */
+.receipt-card__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.receipt-card__fact {
+  display: flex;
+  align-items: baseline;
+  gap: var(--va-space-3);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--va-gray-lightest);
+}
+
+.receipt-card__fact:last-child {
+  border-bottom: none;
+}
+
+.receipt-card__fact dt {
+  flex: 0 0 110px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--va-gray-dark);
+}
+
+.receipt-card__fact dd {
+  flex: 1;
+  margin: 0;
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-darkest);
+}
+
+.receipt-card__fact-code {
+  font-family: "SF Mono", "Menlo", "Courier New", monospace;
+  background: var(--va-gray-lightest);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.receipt-card__fact-code--break {
+  word-break: break-all;
+}
+
+/* ─── Storage card: action buttons ────────────────────────────────────── */
+.receipt-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--va-space-2);
+  margin-top: auto;
+}
+
+.receipt-card__actions .va-button {
+  flex: 1 1 auto;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ─── Database card: faux-document record rows ────────────────────────── */
+.receipt-card__record {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: var(--va-space-3) var(--va-space-4);
+  font-family: "SF Mono", "Menlo", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.receipt-card__record-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--va-space-3);
+}
+
+.receipt-card__record-key {
+  color: #7dd3fc;
+  flex: 0 0 120px;
+  text-align: right;
+}
+
+.receipt-card__record-val {
+  color: #e2e8f0;
+  flex: 1;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+.receipt-card__record-val--code {
+  color: #fde68a;
+}
+
+.receipt-status-pill {
+  display: inline-block;
+  background: #14532d;
+  color: #86efac;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.receipt-card__error {
+  background: #fff5f5;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  padding: var(--va-space-3);
+  border-radius: 6px;
+  font-size: var(--va-font-size-sm);
+}
+
+/* ─── Routing footer card ─────────────────────────────────────────────── */
+.routing-card {
+  background: linear-gradient(
+    135deg,
+    var(--va-primary) 0%,
+    var(--va-primary-light) 100%
+  );
+  color: var(--va-white);
+  border-radius: 10px;
+  padding: var(--va-space-4) var(--va-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--va-shadow-sm);
+}
+
+.routing-card__title {
+  font-size: var(--va-font-size-lg);
+  font-weight: 700;
+}
+
+.routing-card__detail {
+  font-size: var(--va-font-size-sm);
+  opacity: 0.95;
+}
+
+/* ─── Existing sections kept for appointment / email-sent panels ──────── */
+.confirmation-section {
+  background: var(--va-white);
+  border: 1px solid var(--va-border-color);
+  border-radius: 10px;
+  padding: var(--va-space-4) var(--va-space-5);
+}
+
+.confirmation-section__title {
+  font-weight: 700;
+  color: var(--va-primary);
+  font-size: var(--va-font-size-lg);
+  margin-bottom: var(--va-space-3);
+}
+
+.confirmation-detail {
+  display: flex;
+  padding: var(--va-space-2) 0;
+  border-bottom: 1px solid var(--va-gray-lightest);
+}
+
+.confirmation-detail:last-child {
+  border-bottom: none;
+}
+
+.confirmation-detail__label {
+  flex: 0 0 140px;
+  font-size: var(--va-font-size-sm);
+  font-weight: 600;
+  color: var(--va-gray-dark);
+}
+
+.confirmation-detail__value {
+  flex: 1;
+  color: var(--va-gray-darkest);
+}
+
+/* ─── Bottom actions ──────────────────────────────────────────────────── */
+.confirmation-actions {
+  display: flex;
+  gap: var(--va-space-3);
+  margin-top: var(--va-space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Secondary button styling (used for "Open in new tab") */
+.va-button--secondary {
+  background: var(--va-white);
+  color: var(--va-primary);
+  border: 2px solid var(--va-primary);
+}
+
+.va-button--secondary:hover {
+  background: var(--va-gray-lightest);
+}

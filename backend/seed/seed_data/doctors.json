@@ -1,0 +1,113 @@
+[
+  {
+    "id": "dr-chen-001",
+    "doctor_id": "dr-chen-001",
+    "name": "Dr. Linda Chen",
+    "specialty": "Compensation & Pension Examinations",
+    "location": "Michael E. DeBakey VAMC, Houston TX",
+    "available_slots": [
+      {
+        "slot_id": "chen-001-a",
+        "date": "2026-06-15",
+        "time": "9:00 AM",
+        "booked": false
+      },
+      {
+        "slot_id": "chen-001-b",
+        "date": "2026-06-15",
+        "time": "11:00 AM",
+        "booked": false
+      },
+      {
+        "slot_id": "chen-001-c",
+        "date": "2026-06-16",
+        "time": "2:00 PM",
+        "booked": false
+      }
+    ]
+  },
+  {
+    "id": "dr-patel-002",
+    "doctor_id": "dr-patel-002",
+    "name": "Dr. Raj Patel",
+    "specialty": "Orthopedic C&P Examinations",
+    "location": "Michael E. DeBakey VAMC, Houston TX",
+    "available_slots": [
+      {
+        "slot_id": "patel-002-a",
+        "date": "2026-06-17",
+        "time": "10:00 AM",
+        "booked": false
+      },
+      {
+        "slot_id": "patel-002-b",
+        "date": "2026-06-18",
+        "time": "1:00 PM",
+        "booked": false
+      }
+    ]
+  },
+  {
+    "id": "dr-garcia-003",
+    "doctor_id": "dr-garcia-003",
+    "name": "Dr. Rosa Garcia",
+    "specialty": "Mental Health C&P Examinations",
+    "location": "Audie L. Murphy VAMC, San Antonio TX",
+    "available_slots": [
+      {
+        "slot_id": "garcia-003-a",
+        "date": "2026-06-19",
+        "time": "9:00 AM",
+        "booked": false
+      },
+      {
+        "slot_id": "garcia-003-b",
+        "date": "2026-06-22",
+        "time": "3:00 PM",
+        "booked": false
+      }
+    ]
+  },
+  {
+    "id": "dr-williams-004",
+    "doctor_id": "dr-williams-004",
+    "name": "Dr. Marcus Williams",
+    "specialty": "General C&P Examinations",
+    "location": "Michael E. DeBakey VAMC, Houston TX",
+    "available_slots": [
+      {
+        "slot_id": "williams-004-a",
+        "date": "2026-06-16",
+        "time": "8:00 AM",
+        "booked": false
+      },
+      {
+        "slot_id": "williams-004-b",
+        "date": "2026-06-17",
+        "time": "2:00 PM",
+        "booked": false
+      }
+    ]
+  },
+  {
+    "id": "dr-nguyen-005",
+    "doctor_id": "dr-nguyen-005",
+    "name": "Dr. Tran Nguyen",
+    "specialty": "Audiology C&P Examinations",
+    "location": "Michael E. DeBakey VAMC, Houston TX",
+    "available_slots": [
+      {
+        "slot_id": "nguyen-005-a",
+        "date": "2026-06-23",
+        "time": "10:00 AM",
+        "booked": false
+      },
+      {
+        "slot_id": "nguyen-005-b",
+        "date": "2026-06-24",
+        "time": "1:00 PM",
+        "booked": false
+      }
+    ]
+  }
+]

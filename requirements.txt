@@ -1,0 +1,9 @@
+azure-identity
+azure-storage-blob
+azure-cosmos
+azure-ai-projects
+azure-ai-documentintelligence
+azure-communication-email
+python-dotenv
+pypdf
+pytest

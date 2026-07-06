@@ -1,0 +1,319 @@
+/*
+ * VA Design System tokens — based on the US Web Design System (USWDS)
+ * and VA.gov color palette.
+ *
+ * Reference: https://design.va.gov/foundation/color-palette
+ */
+
+:root {
+  /* Primary */
+  --va-primary: #003f72;
+  --va-primary-dark: #002d51;
+  --va-primary-light: #1a5fa2;
+
+  /* Secondary */
+  --va-secondary: #e31c3d;
+  --va-secondary-dark: #b51d09;
+  --va-secondary-light: #f9a825;
+
+  /* Neutrals */
+  --va-white: #ffffff;
+  --va-gray-lightest: #f1f1f1;
+  --va-gray-light: #d6d7d9;
+  --va-gray: #aeb0b5;
+  --va-gray-dark: #565c65;
+  --va-gray-darkest: #1b1b1b;
+
+  /* Action */
+  --va-action: #0071bc;
+  --va-action-hover: #205493;
+  --va-success: #2e8540;
+  --va-warning: #fdb81e;
+  --va-error: #e31c3d;
+
+  /* Typography */
+  --va-font-sans:
+    "Source Sans Pro", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  --va-font-size-base: 16px;
+  --va-font-size-sm: 14px;
+  --va-font-size-lg: 18px;
+  --va-font-size-xl: 24px;
+  --va-font-size-2xl: 32px;
+  --va-font-size-3xl: 40px;
+  --va-line-height: 1.5;
+
+  /* Spacing */
+  --va-space-1: 0.25rem;
+  --va-space-2: 0.5rem;
+  --va-space-3: 0.75rem;
+  --va-space-4: 1rem;
+  --va-space-5: 1.5rem;
+  --va-space-6: 2rem;
+  --va-space-8: 3rem;
+
+  /* Borders */
+  --va-border-radius: 4px;
+  --va-border-color: var(--va-gray-light);
+
+  /* Shadows */
+  --va-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --va-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --va-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Reset & Base ─────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--va-font-size-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--va-font-sans);
+  line-height: var(--va-line-height);
+  color: var(--va-gray-darkest);
+  background: var(--va-gray-lightest);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── VA Header Bar ────────────────────────────────────────────── */
+
+.va-header {
+  background: var(--va-primary);
+  color: var(--va-white);
+  padding: var(--va-space-3) var(--va-space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--va-space-3);
+  box-shadow: var(--va-shadow-sm);
+}
+
+.va-header__logo {
+  font-size: var(--va-font-size-xl);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.va-header__divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.va-header__title {
+  font-size: var(--va-font-size-lg);
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.va-header__user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--va-space-3);
+  font-size: var(--va-font-size-sm);
+}
+
+.va-header__logout {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--va-white);
+  padding: var(--va-space-1) var(--va-space-3);
+  border-radius: var(--va-border-radius);
+  cursor: pointer;
+  font-size: var(--va-font-size-sm);
+  transition: background 0.15s;
+}
+
+.va-header__logout:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.va-header__admin {
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.75);
+  padding: var(--va-space-1) var(--va-space-3);
+  border-radius: var(--va-border-radius);
+  cursor: pointer;
+  font-size: 12px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.va-header__admin:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--va-white);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+
+.va-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--va-space-2);
+  padding: var(--va-space-2) var(--va-space-5);
+  border: none;
+  border-radius: var(--va-border-radius);
+  font-family: var(--va-font-sans);
+  font-size: var(--va-font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.1s;
+}
+
+.va-button:active {
+  transform: scale(0.98);
+}
+
+.va-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.va-button--primary {
+  background: var(--va-action);
+  color: var(--va-white);
+}
+
+.va-button--primary:hover:not(:disabled) {
+  background: var(--va-action-hover);
+}
+
+.va-button--secondary {
+  background: transparent;
+  color: var(--va-action);
+  border: 2px solid var(--va-action);
+}
+
+.va-button--secondary:hover:not(:disabled) {
+  background: rgba(0, 113, 188, 0.05);
+}
+
+/* ── Cards & Panels ───────────────────────────────────────────── */
+
+.va-card {
+  background: var(--va-white);
+  border: 1px solid var(--va-border-color);
+  border-radius: var(--va-border-radius);
+  box-shadow: var(--va-shadow-sm);
+}
+
+.va-card__header {
+  padding: var(--va-space-4) var(--va-space-5);
+  border-bottom: 1px solid var(--va-border-color);
+  font-weight: 600;
+  font-size: var(--va-font-size-lg);
+  color: var(--va-primary);
+}
+
+.va-card__body {
+  padding: var(--va-space-5);
+}
+
+/* ── Form Inputs ──────────────────────────────────────────────── */
+
+.va-input {
+  width: 100%;
+  padding: var(--va-space-2) var(--va-space-3);
+  font-family: var(--va-font-sans);
+  font-size: var(--va-font-size-base);
+  border: 2px solid var(--va-gray);
+  border-radius: var(--va-border-radius);
+  transition: border-color 0.15s;
+}
+
+.va-input:focus {
+  outline: none;
+  border-color: var(--va-action);
+  box-shadow: 0 0 0 3px rgba(0, 113, 188, 0.2);
+}
+
+.va-label {
+  display: block;
+  font-size: var(--va-font-size-sm);
+  font-weight: 600;
+  margin-bottom: var(--va-space-1);
+  color: var(--va-gray-dark);
+}
+
+/* ── Utilities ────────────────────────────────────────────────── */
+
+.va-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Typing dots animation */
+@keyframes va-typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.va-typing-dots span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px;
+  background: var(--va-gray);
+  border-radius: 50%;
+  animation: va-typing 1.4s infinite;
+}
+
+.va-typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.va-typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Field highlight animation */
+@keyframes va-field-highlight {
+  0% {
+    background-color: rgba(0, 113, 188, 0);
+  }
+  30% {
+    background-color: rgba(0, 113, 188, 0.15);
+  }
+  100% {
+    background-color: rgba(0, 113, 188, 0);
+  }
+}
+
+.va-field-highlight {
+  animation: va-field-highlight 1.5s ease-out;
+}

@@ -1,0 +1,22 @@
+.form-page {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: var(--va-space-4);
+  padding: var(--va-space-4);
+  flex: 1;
+  /* Lock to the shell viewport. The shell parent already has overflow-y:auto,
+   * but we want NEITHER outer page scroll NOR PDF/chat overflow leaking out —
+   * each panel scrolls inside its own box. */
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .form-page {
+    /* On narrow screens, stack and restore page scroll — the side-by-side
+     * lock makes no sense when the panels can't fit side-by-side. */
+    grid-template-columns: 1fr;
+    overflow: visible;
+    min-height: auto;
+  }
+}

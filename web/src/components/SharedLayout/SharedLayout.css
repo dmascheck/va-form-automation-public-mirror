@@ -1,0 +1,47 @@
+.shared-layout {
+  /* Lock the shell to the dynamic viewport so child pages can decide their
+   * own scroll behavior. Pages that need to scroll (Welcome, Catalog) use
+   * the auto-overflow on .shared-layout__content. The FormPage opts out of
+   * that scroll and manages its own internal scrolling. */
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.shared-layout__content {
+  flex: 1;
+  /* min-height: 0 is critical — without it, a flex child with overflowing
+   * content can grow past the flex container's bounds. */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* Default: pages scroll vertically inside the shell. FormPage overrides
+   * this on its container to keep both chat + PDF inside the viewport. */
+  overflow-y: auto;
+}
+
+/* Clickable brand wrapper inside the existing .va-header.
+ * .va-header, .va-header__logo, .va-header__divider, .va-header__title,
+ * .va-header__user, and .va-header__logout are all defined in va-styles.css */
+.va-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--va-space-3);
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.va-header__brand:hover .va-header__title {
+  text-decoration: underline;
+}
+
+.va-header__brand:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

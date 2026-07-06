@@ -1,0 +1,52 @@
+{
+  "form_id": "21-0966",
+  "title": "Intent to File a Claim for Compensation and/or Pension, or Survivors Pension and/or DIC",
+  "short_title": "Intent to File a Claim",
+  "revision_date": "2023-02",
+  "pages": 2,
+  "administering_org": "VBA",
+  "benefit_categories": ["Disability", "Pension", "Survivors"],
+  "va_url": "https://www.va.gov/find-forms/about-form-21-0966/",
+  "estimated_completion_minutes": 5,
+  "companion_forms": [
+    {
+      "form_id": "21-526EZ",
+      "relationship": "follow-up",
+      "condition": "benefit_election.compensation == true",
+      "description": "Application for Disability Compensation"
+    },
+    {
+      "form_id": "21P-527EZ",
+      "relationship": "follow-up",
+      "condition": "benefit_election.pension == true",
+      "description": "Application for Pension"
+    },
+    {
+      "form_id": "21P-534EZ",
+      "relationship": "follow-up",
+      "condition": "benefit_election.survivors_pension_dic == true",
+      "description": "Application for DIC/Survivors Pension"
+    }
+  ],
+  "field_transformers": {
+    "ssn": "split_3_2_4",
+    "phone": "split_3_3_4",
+    "date_of_birth": "split_mm_dd_yyyy",
+    "zip_code": "split_5_4",
+    "email": "overflow_reversed_20"
+  },
+  "checkbox_strategy": "only_true",
+  "xfa_form": true,
+  "required_fields": [
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "ssn",
+    "street",
+    "city",
+    "state",
+    "zip_code",
+    "benefit_type",
+    "signature_date"
+  ]
+}

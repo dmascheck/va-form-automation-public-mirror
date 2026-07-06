@@ -1,0 +1,127 @@
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--va-white);
+  border-right: 1px solid var(--va-border-color);
+}
+
+.chat-panel__header {
+  padding: var(--va-space-3) var(--va-space-5);
+  border-bottom: 1px solid var(--va-border-color);
+  display: flex;
+  align-items: center;
+  gap: var(--va-space-3);
+  background: var(--va-gray-lightest);
+}
+
+.chat-panel__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--va-primary);
+  color: var(--va-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--va-font-size-sm);
+  flex-shrink: 0;
+}
+
+.chat-panel__name {
+  font-weight: 600;
+  color: var(--va-primary);
+}
+
+.chat-panel__status {
+  font-size: var(--va-font-size-sm);
+  color: var(--va-success);
+}
+
+/* Messages area */
+.chat-panel__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--va-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--va-space-3);
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: var(--va-space-3) var(--va-space-4);
+  border-radius: 12px;
+  font-size: var(--va-font-size-base);
+  line-height: 1.5;
+  word-wrap: break-word;
+  /* Preserve newlines (\n) from scripted openers and multi-line GPT-4o
+   * responses, while still wrapping long lines normally. */
+  white-space: pre-wrap;
+}
+
+.chat-bubble--assistant {
+  background: var(--va-gray-lightest);
+  color: var(--va-gray-darkest);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble--user {
+  background: var(--va-action);
+  color: var(--va-white);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble__actions {
+  margin-top: var(--va-space-2);
+  padding-top: var(--va-space-2);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+}
+
+.chat-bubble__action-tag {
+  display: inline-block;
+  background: rgba(0, 113, 188, 0.1);
+  color: var(--va-action);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: var(--va-space-1);
+}
+
+.chat-bubble__timestamp {
+  font-size: 11px;
+  color: var(--va-gray);
+  margin-top: var(--va-space-1);
+}
+
+/* Typing indicator */
+.chat-typing {
+  align-self: flex-start;
+  padding: var(--va-space-3) var(--va-space-4);
+  background: var(--va-gray-lightest);
+  border-radius: 12px;
+  border-bottom-left-radius: 4px;
+}
+
+/* Input area */
+.chat-panel__input {
+  padding: var(--va-space-3) var(--va-space-4);
+  border-top: 1px solid var(--va-border-color);
+  display: flex;
+  gap: var(--va-space-2);
+  background: var(--va-gray-lightest);
+}
+
+.chat-panel__input input {
+  flex: 1;
+}
+
+.chat-panel__input button {
+  flex-shrink: 0;
+}

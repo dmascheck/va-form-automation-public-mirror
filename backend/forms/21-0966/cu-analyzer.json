@@ -1,0 +1,204 @@
+{
+  "description": "Extracts intent-to-file claim details from VA Form 21-0966. Returns per-field values with confidence and grounding (page + bounding box) so downstream code can run profile cross-reference, format validation, and human-in-the-loop review.",
+  "baseAnalyzerId": "prebuilt-document",
+  "models": {
+    "completion": "gpt-4o",
+    "embedding": "text-embedding-3-large"
+  },
+  "config": {
+    "returnDetails": true,
+    "estimateFieldSourceAndConfidence": true
+  },
+  "fieldSchema": {
+    "name": "VAForm210966",
+    "description": "VA Form 21-0966 — Intent to File a Claim for Compensation and/or Pension, or Survivors Pension and/or DIC",
+    "fields": {
+      "first_name": {
+        "type": "string",
+        "method": "extract",
+        "description": "The veteran's first name (given name only, no middle initial or last name). Section 1."
+      },
+      "middle_initial": {
+        "type": "string",
+        "method": "extract",
+        "description": "The veteran's middle initial (one letter). Section 1. Return empty string if not present."
+      },
+      "last_name": {
+        "type": "string",
+        "method": "extract",
+        "description": "The veteran's last name (family name only, no first or middle). Section 1."
+      },
+      "ssn": {
+        "type": "string",
+        "method": "extract",
+        "description": "Veteran's Social Security Number, format ###-##-#### (e.g., 123-45-6789). Section 2."
+      },
+      "va_file_number": {
+        "type": "string",
+        "method": "extract",
+        "description": "VA file number, also called C-file number. Optional. Returns empty if not on form. Section 3."
+      },
+      "date_of_birth": {
+        "type": "date",
+        "method": "extract",
+        "description": "Veteran's date of birth in MM/DD/YYYY format. Section 4."
+      },
+      "service_number": {
+        "type": "string",
+        "method": "extract",
+        "description": "Veteran's service number (historical, pre-1970s vets only). Optional. Returns empty if not on form. Section 5."
+      },
+      "street": {
+        "type": "string",
+        "method": "extract",
+        "description": "Street address (number and street, no apt/unit). Section 6 — mailing address."
+      },
+      "apt_unit": {
+        "type": "string",
+        "method": "extract",
+        "description": "Apartment or unit number. Optional. Returns empty if not on form. Section 6."
+      },
+      "city": {
+        "type": "string",
+        "method": "extract",
+        "description": "Mailing address city. Section 6."
+      },
+      "state": {
+        "type": "string",
+        "method": "extract",
+        "description": "Two-letter US state abbreviation (e.g., TX, CA). Section 6."
+      },
+      "zip_code": {
+        "type": "string",
+        "method": "extract",
+        "description": "ZIP code, 5 or 9 digits (e.g., 77074 or 77074-1234). Section 6."
+      },
+      "country": {
+        "type": "string",
+        "method": "extract",
+        "description": "Country code (US for United States). Section 6. Default to US if blank on form."
+      },
+      "phone": {
+        "type": "string",
+        "method": "extract",
+        "description": "Veteran's telephone number, 10 digits. Section 7."
+      },
+      "email": {
+        "type": "string",
+        "method": "extract",
+        "description": "Veteran's complete email address. NOTE: this form splits email across two physical fields/lines on the page. Combine both lines into a single complete email address (e.g., 'dmascheck@aol.com', not 'dmascheck@aol.co'). Section 8."
+      },
+      "agree_electronic_correspondence": {
+        "type": "boolean",
+        "method": "extract",
+        "description": "True if the veteran's 'I agree to receive electronic correspondence' checkbox is selected. False otherwise. Section 8."
+      },
+      "benefit_type": {
+        "type": "string",
+        "method": "classify",
+        "description": "Which benefit type checkbox is selected on Section 19: compensation, pension, survivors, or none.",
+        "enum": ["compensation", "pension", "survivors", "none"]
+      },
+      "claimant_first_name": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's first name (Section II, field 10). Only filled if the filer is NOT the veteran. Return empty string if Section II is blank."
+      },
+      "claimant_middle_initial": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's middle initial (Section II, field 10). Return empty string if not present."
+      },
+      "claimant_last_name": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's last name (Section II, field 10). Return empty string if Section II is blank."
+      },
+      "claimant_ssn": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's Social Security Number, format ###-##-#### (Section II, field 11). Return empty string if blank."
+      },
+      "claimant_previous_va_claim": {
+        "type": "boolean",
+        "method": "extract",
+        "description": "True if claimant's 'Have you ever filed a claim with VA?' YES checkbox is selected (Section II, field 12). False otherwise."
+      },
+      "claimant_va_file_number": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's VA file number (Section II, field 13). Return empty string if blank."
+      },
+      "claimant_relationship_to_veteran": {
+        "type": "string",
+        "method": "classify",
+        "description": "Claimant's relationship to veteran checkbox (Section II, field 14): spouse, child, fiduciary, veteran_service_officer, alternate_signer, third_party, other, or none.",
+        "enum": [
+          "spouse",
+          "child",
+          "fiduciary",
+          "veteran_service_officer",
+          "alternate_signer",
+          "third_party",
+          "other",
+          "none"
+        ]
+      },
+      "claimant_date_of_birth": {
+        "type": "date",
+        "method": "extract",
+        "description": "Claimant's date of birth in MM/DD/YYYY format (Section II, field 15). Return empty if blank."
+      },
+      "claimant_street": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's street address (Section II, field 16). Return empty string if blank."
+      },
+      "claimant_apt_unit": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's apartment or unit number (Section II, field 16). Return empty string if blank."
+      },
+      "claimant_city": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's mailing address city (Section II, field 16). Return empty string if blank."
+      },
+      "claimant_state": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's two-letter state abbreviation (Section II, field 16). Return empty string if blank."
+      },
+      "claimant_zip_code": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's ZIP code (Section II, field 16). Return empty string if blank."
+      },
+      "claimant_country": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's country (Section II, field 16). Return empty string if blank."
+      },
+      "claimant_phone": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's telephone number (Section II, field 17). Return empty string if blank."
+      },
+      "claimant_email": {
+        "type": "string",
+        "method": "extract",
+        "description": "Claimant's email address (Section II, field 18). Return empty string if blank."
+      },
+      "claimant_agree_electronic_correspondence": {
+        "type": "boolean",
+        "method": "extract",
+        "description": "True if claimant's 'I agree to receive electronic correspondence' checkbox is selected (Section II, field 18). False otherwise."
+      },
+      "signature_date": {
+        "type": "date",
+        "method": "extract",
+        "description": "Date the form was signed by the veteran, MM/DD/YYYY format. Section 21."
+      }
+    }
+  }
+}

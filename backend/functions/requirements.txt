@@ -1,0 +1,7 @@
+azure-functions
+azure-identity
+azure-cosmos
+azure-storage-blob
+azure-monitor-opentelemetry
+openai
+pypdf

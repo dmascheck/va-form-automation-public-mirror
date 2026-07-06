@@ -1,0 +1,251 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.41.2.15936",
+      "templateHash": "17115215082432467245"
+    }
+  },
+  "parameters": {
+    "location": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "projectName": {
+      "type": "string"
+    },
+    "allowedIpRanges": {
+      "type": "array",
+      "defaultValue": [
+        "108.237.80.32"
+      ],
+      "metadata": {
+        "description": "IP addresses (CIDR or single IPs) allowed to reach Cosmos publicly. Empty list keeps the account fully PE-only. Note: even one IP rule keeps publicNetworkAccess=Disabled — the firewall still applies via the management plane."
+      }
+    },
+    "privateEndpointSubnetId": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": {
+        "description": "Subnet ID to attach the Cosmos Private Endpoint to. Empty disables PE provisioning (use only for non-MCAPS dev)."
+      }
+    },
+    "vnetId": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": {
+        "description": "VNet ID to link the privatelink.documents.azure.com DNS zone to. Required when privateEndpointSubnetId is set."
+      }
+    },
+    "functionAppPrincipalId": {
+      "type": "string",
+      "defaultValue": ""
+    }
+  },
+  "variables": {
+    "accountName": "[format('cosmos-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "databaseName": "va-forms",
+    "enablePrivateEndpoint": "[and(not(empty(parameters('privateEndpointSubnetId'))), not(empty(parameters('vnetId'))))]",
+    "containers": [
+      {
+        "name": "veterans",
+        "partitionKeyPath": "/username"
+      },
+      {
+        "name": "form-submissions",
+        "partitionKeyPath": "/form_id",
+        "defaultTtl": 86400
+      },
+      {
+        "name": "appointments",
+        "partitionKeyPath": "/doctor_id"
+      },
+      {
+        "name": "form-intake",
+        "partitionKeyPath": "/intake_id"
+      }
+    ],
+    "cosmosDataContributorRoleId": "00000000-0000-0000-0000-000000000002"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts",
+      "apiVersion": "2025-04-15",
+      "name": "[variables('accountName')]",
+      "location": "[parameters('location')]",
+      "kind": "GlobalDocumentDB",
+      "properties": {
+        "copy": [
+          {
+            "name": "ipRules",
+            "count": "[length(parameters('allowedIpRanges'))]",
+            "input": {
+              "ipAddressOrRange": "[parameters('allowedIpRanges')[copyIndex('ipRules')]]"
+            }
+          }
+        ],
+        "databaseAccountOfferType": "Standard",
+        "capabilities": [
+          {
+            "name": "EnableServerless"
+          }
+        ],
+        "locations": [
+          {
+            "locationName": "[parameters('location')]",
+            "failoverPriority": 0
+          }
+        ],
+        "consistencyPolicy": {
+          "defaultConsistencyLevel": "Session"
+        },
+        "disableLocalAuth": true,
+        "publicNetworkAccess": "Disabled",
+        "enableAutomaticFailover": true
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
+      "apiVersion": "2025-04-15",
+      "name": "[format('{0}/{1}', variables('accountName'), variables('databaseName'))]",
+      "properties": {
+        "resource": {
+          "id": "[variables('databaseName')]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName'))]"
+      ]
+    },
+    {
+      "copy": {
+        "name": "cosmosContainers",
+        "count": "[length(variables('containers'))]"
+      },
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
+      "apiVersion": "2025-04-15",
+      "name": "[format('{0}/{1}/{2}', variables('accountName'), variables('databaseName'), variables('containers')[copyIndex()].name)]",
+      "properties": {
+        "resource": {
+          "id": "[variables('containers')[copyIndex()].name]",
+          "partitionKey": {
+            "paths": [
+              "[variables('containers')[copyIndex()].partitionKeyPath]"
+            ],
+            "kind": "Hash"
+          },
+          "defaultTtl": "[coalesce(tryGet(variables('containers')[copyIndex()], 'defaultTtl'), -1)]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', variables('accountName'), variables('databaseName'))]"
+      ]
+    },
+    {
+      "condition": "[not(empty(parameters('functionAppPrincipalId')))]",
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments",
+      "apiVersion": "2025-04-15",
+      "name": "[format('{0}/{1}', variables('accountName'), guid(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName')), parameters('functionAppPrincipalId'), variables('cosmosDataContributorRoleId')))]",
+      "properties": {
+        "roleDefinitionId": "[format('{0}/sqlRoleDefinitions/{1}', resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName')), variables('cosmosDataContributorRoleId'))]",
+        "principalId": "[parameters('functionAppPrincipalId')]",
+        "scope": "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName'))]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName'))]"
+      ]
+    },
+    {
+      "condition": "[variables('enablePrivateEndpoint')]",
+      "type": "Microsoft.Network/privateDnsZones",
+      "apiVersion": "2024-06-01",
+      "name": "privatelink.documents.azure.com",
+      "location": "global"
+    },
+    {
+      "condition": "[variables('enablePrivateEndpoint')]",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+      "apiVersion": "2024-06-01",
+      "name": "[format('{0}/{1}', 'privatelink.documents.azure.com', 'cosmos-dns-link')]",
+      "location": "global",
+      "properties": {
+        "virtualNetwork": {
+          "id": "[parameters('vnetId')]"
+        },
+        "registrationEnabled": false
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.documents.azure.com')]"
+      ]
+    },
+    {
+      "condition": "[variables('enablePrivateEndpoint')]",
+      "type": "Microsoft.Network/privateEndpoints",
+      "apiVersion": "2025-05-01",
+      "name": "[format('pe-cosmos-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "subnet": {
+          "id": "[parameters('privateEndpointSubnetId')]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "cosmos-pe-connection",
+            "properties": {
+              "privateLinkServiceId": "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName'))]",
+              "groupIds": [
+                "Sql"
+              ]
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName'))]"
+      ]
+    },
+    {
+      "condition": "[variables('enablePrivateEndpoint')]",
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "apiVersion": "2025-05-01",
+      "name": "[format('{0}/{1}', format('pe-cosmos-{0}-{1}', parameters('projectName'), parameters('environment')), 'cosmos-dns-zone-group')]",
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "cosmos",
+            "properties": {
+              "privateDnsZoneId": "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.documents.azure.com')]"
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones/virtualNetworkLinks', 'privatelink.documents.azure.com', 'cosmos-dns-link')]",
+        "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.documents.azure.com')]",
+        "[resourceId('Microsoft.Network/privateEndpoints', format('pe-cosmos-{0}-{1}', parameters('projectName'), parameters('environment')))]"
+      ]
+    }
+  ],
+  "outputs": {
+    "accountEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName')), '2025-04-15').documentEndpoint]"
+    },
+    "accountId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('accountName'))]"
+    },
+    "accountName": {
+      "type": "string",
+      "value": "[variables('accountName')]"
+    },
+    "databaseName": {
+      "type": "string",
+      "value": "[variables('databaseName')]"
+    }
+  }
+}

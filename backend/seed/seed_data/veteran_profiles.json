@@ -1,0 +1,146 @@
+[
+  {
+    "id": "jrichardson",
+    "username": "jrichardson",
+    "password_hash": "VADemo2025!",
+    "veteran_info": {
+      "first_name": "John",
+      "middle_initial": "M",
+      "last_name": "Richardson",
+      "ssn": "234-56-7890",
+      "date_of_birth": "03/14/1952",
+      "va_file_number": null,
+      "service_number": null,
+      "previous_va_claim": true,
+      "branch": "Army",
+      "era": "Vietnam",
+      "address": {
+        "street": "4821 Westheimer Rd",
+        "apt_unit": "Apt 302",
+        "city": "Houston",
+        "state": "TX",
+        "country": "US",
+        "zip_code": "77056"
+      },
+      "contact": {
+        "phone": "713-555-0142",
+        "email": "john.richardson@veteranmail.com",
+        "agree_electronic_correspondence": true
+      }
+    },
+    "benefit_election": {
+      "compensation": true,
+      "pension": false,
+      "survivors_pension_dic": false
+    },
+    "demo_scenario": "Vietnam veteran filing for service-connected hearing loss and knee injury"
+  },
+  {
+    "id": "mflores",
+    "username": "mflores",
+    "password_hash": "VADemo2025!",
+    "veteran_info": {
+      "first_name": "Maria",
+      "middle_initial": "E",
+      "last_name": "Flores",
+      "ssn": "456-78-9012",
+      "date_of_birth": "07/22/1968",
+      "va_file_number": null,
+      "service_number": null,
+      "previous_va_claim": false,
+      "branch": "Navy",
+      "era": "Gulf War",
+      "address": {
+        "street": "2310 Blanco Rd",
+        "apt_unit": "",
+        "city": "San Antonio",
+        "state": "TX",
+        "country": "US",
+        "zip_code": "78212"
+      },
+      "contact": {
+        "phone": "210-555-0387",
+        "email": "maria.flores@veteranmail.com",
+        "agree_electronic_correspondence": true
+      }
+    },
+    "benefit_election": {
+      "compensation": false,
+      "pension": true,
+      "survivors_pension_dic": false
+    },
+    "demo_scenario": "Gulf War veteran filing for pension benefits"
+  },
+  {
+    "id": "jwashington",
+    "username": "jwashington",
+    "password_hash": "VADemo2025!",
+    "veteran_info": {
+      "first_name": "James",
+      "middle_initial": "T",
+      "last_name": "Washington",
+      "ssn": "567-89-0123",
+      "date_of_birth": "11/05/1985",
+      "va_file_number": null,
+      "service_number": null,
+      "previous_va_claim": false,
+      "branch": "Marines",
+      "era": "OEF/OIF",
+      "address": {
+        "street": "1104 Memorial Dr",
+        "apt_unit": "",
+        "city": "Houston",
+        "state": "TX",
+        "country": "US",
+        "zip_code": "77007"
+      },
+      "contact": {
+        "phone": "713-555-0291",
+        "email": "james.washington@veteranmail.com",
+        "agree_electronic_correspondence": true
+      }
+    },
+    "benefit_election": {
+      "compensation": true,
+      "pension": false,
+      "survivors_pension_dic": false
+    },
+    "demo_scenario": "OEF/OIF Marine filing for PTSD and service-connected back injury"
+  },
+  {
+    "id": "dmascheck",
+    "username": "dmascheck",
+    "password_hash": "VADemo2025!",
+    "veteran_info": {
+      "first_name": "Daniel",
+      "middle_initial": "N",
+      "last_name": "Mascheck",
+      "ssn": "123-45-6789",
+      "date_of_birth": "12/27/1972",
+      "va_file_number": null,
+      "service_number": null,
+      "previous_va_claim": false,
+      "branch": "Army",
+      "era": "Cold War",
+      "address": {
+        "street": "6110 Kuldell",
+        "apt_unit": "",
+        "city": "Houston",
+        "state": "TX",
+        "country": "US",
+        "zip_code": "77074"
+      },
+      "contact": {
+        "phone": "832-741-2684",
+        "email": "dmascheck@aol.com",
+        "agree_electronic_correspondence": false
+      }
+    },
+    "benefit_election": {
+      "compensation": true,
+      "pension": false,
+      "survivors_pension_dic": false
+    },
+    "demo_scenario": "Army veteran uploading a pre-filled paper Intent to File form"
+  }
+]

@@ -1,0 +1,265 @@
+.catalog-page {
+  display: flex;
+  flex-direction: column;
+  padding: var(--va-space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+}
+
+.catalog-page__header {
+  margin-bottom: var(--va-space-6);
+}
+
+.catalog-page__title {
+  font-size: var(--va-font-size-2xl);
+  color: var(--va-primary);
+  margin: 0 0 var(--va-space-2) 0;
+}
+
+.catalog-page__subtitle {
+  font-size: var(--va-font-size-base);
+  color: var(--va-gray-dark);
+  margin: 0;
+}
+
+.catalog-page__body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--va-space-6);
+  flex: 1;
+}
+
+@media (max-width: 960px) {
+  .catalog-page__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.catalog-page__forms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--va-space-4);
+}
+
+.catalog-page__loading,
+.catalog-page__empty {
+  padding: var(--va-space-8);
+  text-align: center;
+  color: var(--va-gray-dark);
+  background: var(--va-white);
+  border: 1px solid var(--va-border-color);
+  border-radius: 8px;
+}
+
+.catalog-page__error {
+  padding: var(--va-space-6);
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  color: #991b1b;
+}
+
+.catalog-page__error strong {
+  display: block;
+  margin-bottom: var(--va-space-2);
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--va-white);
+  border: 2px solid var(--va-border-color);
+  border-radius: 8px;
+  padding: var(--va-space-6);
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.form-card:hover {
+  border-color: var(--va-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--va-shadow-md);
+}
+
+.form-card:focus-visible {
+  outline: 3px solid var(--va-action);
+  outline-offset: 2px;
+}
+
+.form-card__id {
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: var(--va-space-2);
+}
+
+.form-card__title {
+  font-size: var(--va-font-size-xl);
+  font-weight: 600;
+  color: var(--va-primary);
+  margin-bottom: var(--va-space-2);
+  line-height: 1.2;
+}
+
+.form-card__long-title {
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+  margin-bottom: var(--va-space-4);
+  line-height: 1.4;
+}
+
+.form-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--va-space-2);
+  margin-bottom: var(--va-space-4);
+}
+
+.form-card__chip {
+  background: var(--va-gray-lightest);
+  color: var(--va-gray-dark);
+  padding: var(--va-space-1) var(--va-space-3);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.form-card__cta {
+  font-size: var(--va-font-size-base);
+  font-weight: 600;
+  color: var(--va-action);
+  margin-top: auto;
+}
+
+.form-card__cta--muted {
+  color: var(--va-gray-dark);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* ── Disabled "Coming soon" card ─────────────────────────────────────── */
+.form-card--disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  background: var(--va-gray-lightest);
+  border-color: var(--va-gray-light);
+  padding: var(--va-space-5);
+}
+
+.form-card--disabled:hover {
+  border-color: var(--va-gray-light);
+  transform: none;
+  box-shadow: none;
+}
+
+.form-card--disabled .form-card__title {
+  font-size: var(--va-font-size-lg);
+  color: var(--va-gray-dark);
+}
+
+/* ── Section labels (Available now / Coming soon) ────────────────────── */
+.catalog-page__section-label {
+  font-size: var(--va-font-size-sm);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--va-primary);
+  margin-bottom: var(--va-space-1);
+}
+
+.catalog-page__section-label--muted {
+  color: var(--va-gray-dark);
+  margin-top: var(--va-space-6);
+}
+
+/* ── Coming-soon grid (4 disabled cards in 2x2) ──────────────────────── */
+.catalog-page__coming-soon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--va-space-3);
+}
+
+@media (max-width: 640px) {
+  .catalog-page__coming-soon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── "About this form" sidebar (replaces fake Sarah chat dock) ───────── */
+.catalog-page__about {
+  display: flex;
+  flex-direction: column;
+  background: var(--va-white);
+  border: 1px solid var(--va-border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  height: fit-content;
+  position: sticky;
+  top: var(--va-space-6);
+}
+
+.catalog-page__about-header {
+  padding: var(--va-space-4) var(--va-space-5);
+  background: var(--va-primary);
+  color: var(--va-white);
+}
+
+.catalog-page__about-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: var(--va-space-1);
+}
+
+.catalog-page__about-form-id {
+  font-size: var(--va-font-size-lg);
+  font-weight: 600;
+}
+
+.catalog-page__about-body {
+  padding: var(--va-space-5);
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-darkest);
+  line-height: 1.5;
+}
+
+.catalog-page__about-body > p {
+  margin: 0 0 var(--va-space-5) 0;
+}
+
+.catalog-page__about-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--va-space-4);
+}
+
+.catalog-page__about-fact-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--va-gray-dark);
+  margin-bottom: var(--va-space-1);
+}
+
+.catalog-page__about-fact-value {
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-darkest);
+}
+
+.catalog-page__about-empty {
+  padding: var(--va-space-5);
+  font-size: var(--va-font-size-sm);
+  color: var(--va-gray-dark);
+  text-align: center;
+}
